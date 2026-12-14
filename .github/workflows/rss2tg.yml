@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # полная история нужна для git pull --rebase
 
       - uses: actions/setup-python@v7
         with:
@@ -42,7 +44,10 @@ jobs:
           git add state/ 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Изменений состояния нет"
-          else
-            git commit -m "state: очередь и прочитанное"
-            git push
+            exit 0
           fi
+          git commit -m "state: очередь и прочитанное"
+          # подтягиваем чужие коммиты (правки через сайт, предыдущие прогоны);
+          # при конфликте состояния приоритет у текущего прогона
+          git pull --rebase -X ours || git rebase --abort
+          git push
