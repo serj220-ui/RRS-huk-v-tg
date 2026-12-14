@@ -47,7 +47,23 @@ jobs:
             exit 0
           fi
           git commit -m "state: очередь и прочитанное"
-          # подтягиваем чужие коммиты (правки через сайт, предыдущие прогоны);
+          # чужие коммиты могут появиться во время прогона (правки через сайт,
+          # предыдущие запуски) — подтягиваем и ретраим до 3 раз;
           # при конфликте состояния приоритет у текущего прогона
-          git pull --rebase -X ours || git rebase --abort
-          git push
+          ok=""
+          for i in 1 2 3; do
+            if git pull --rebase -X ours; then
+              if git push; then
+                ok=1
+                break
+              fi
+            else
+              git rebase --abort
+            fi
+            echo "попытка $i не удалась, повторяю..."
+            sleep 3
+          done
+          if [ -z "$ok" ]; then
+            echo "Не удалось сохранить состояние за 3 попытки"
+            exit 1
+          fi
