@@ -3,7 +3,13 @@ name: RSS -> Telegram
 on:
   schedule:
     - cron: "*/10 * * * *"   # проверка каждые 10 минут (UTC)
-  workflow_dispatch: {}       # кнопка "Run workflow" для ручного запуска
+  workflow_dispatch:          # кнопка "Run workflow" для ручного запуска
+    inputs:
+      force_publish:
+        description: "Опубликовать 1 пост из очереди немедленно (без паузы)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +41,7 @@ jobs:
           POST_MINUTES: "15"
           POST_FOOTER: ""
           FETCH_FULL_TEXT: "1"
+          FORCE_PUBLISH: ${{ inputs.force_publish == true && '1' || '0' }}
         run: python bot_actions.py
 
       - name: Сохранение состояния
