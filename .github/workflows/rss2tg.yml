@@ -1,0 +1,43 @@
+name: RSS -> Telegram
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # проверка каждые 10 минут (UTC)
+  workflow_dispatch: {}       # кнопка "Run workflow" для ручного запуска
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rss2tg
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: pip install feedparser requests
+
+      - name: Запуск бота
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          POST_MINUTES: "15"
+          POST_FOOTER: ""
+        run: python bot_actions.py
+
+      - name: Сохранение состояния
+        run: |
+          git config user.name "rss2tg-bot"
+          git config user.email "actions@github.com"
+          git add state/
+          git diff --cached --quiet || git commit -m "state: очередь и прочитанное"
+          git push
