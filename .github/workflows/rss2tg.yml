@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -35,9 +35,14 @@ jobs:
         run: python bot_actions.py
 
       - name: Сохранение состояния
+        if: success()
         run: |
           git config user.name "rss2tg-bot"
           git config user.email "actions@github.com"
-          git add state/
-          git diff --cached --quiet || git commit -m "state: очередь и прочитанное"
-          git push
+          git add state/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Изменений состояния нет"
+          else
+            git commit -m "state: очередь и прочитанное"
+            git push
+          fi
