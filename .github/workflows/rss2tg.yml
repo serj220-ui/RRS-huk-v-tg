@@ -2,7 +2,7 @@ name: RSS -> Telegram
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # проверка каждые 10 минут (UTC)
+    - cron: "*/100 * * * *"   # проверка каждые 100 минут (UTC)
   workflow_dispatch: {}       # кнопка "Run workflow" для ручного запуска
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          POST_MINUTES: "15"
+          POST_MINUTES: "115"
           POST_FOOTER: ""
         run: python bot_actions.py
 
