@@ -38,7 +38,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          POST_MINUTES: "360"
+          POST_MINUTES: "240"
           POST_FOOTER: ""
           FETCH_FULL_TEXT: "1"
           FORCE_PUBLISH: ${{ inputs.force_publish == true && '1' || '0' }}
