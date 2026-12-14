@@ -2,7 +2,7 @@ name: RSS -> Telegram
 
 on:
   schedule:
-    - cron: "*/59 * * * *"   # проверка каждые 100 минут (UTC)
+    - cron: "*/10 * * * *"   # проверка каждые 10 минут (UTC)
   workflow_dispatch: {}       # кнопка "Run workflow" для ручного запуска
 
 permissions:
@@ -26,14 +26,15 @@ jobs:
           python-version: "3.12"
 
       - name: Установка зависимостей
-        run: pip install feedparser requests
+        run: pip install feedparser requests trafilatura
 
       - name: Запуск бота
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          POST_MINUTES: "115"
+          POST_MINUTES: "15"
           POST_FOOTER: ""
+          FETCH_FULL_TEXT: "1"
         run: python bot_actions.py
 
       - name: Сохранение состояния
