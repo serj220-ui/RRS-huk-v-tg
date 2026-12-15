@@ -39,7 +39,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           POST_MINUTES: "240"      # используется только если POST_HOURS пуст
-          POST_HOURS: "10,18"      # часы публикаций по МЕСТНОМУ времени; напр. "10,14:30,20"
+          POST_HOURS: "10,18,22"      # часы публикаций по МЕСТНОМУ времени; напр. "10,14:30,20"
           POST_TZ_OFFSET: "5"      # часовой пояс: UTC+5 (Екатеринбург)
           POST_FOOTER: ""
           FETCH_FULL_TEXT: "1"
