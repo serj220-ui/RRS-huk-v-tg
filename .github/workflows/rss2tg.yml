@@ -2,7 +2,7 @@ name: RSS -> Telegram
 
 on:
   schedule:
-    - cron: "*/59 * * * *"   # проверка каждые 10 минут (UTC)
+    - cron: "3,13,23,33,43,53 * * * *"   # каждые 10 минут, со смещением от круглых минут
   workflow_dispatch:          # кнопка "Run workflow" для ручного запуска
     inputs:
       force_publish:
