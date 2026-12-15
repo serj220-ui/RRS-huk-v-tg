@@ -2,7 +2,7 @@ name: RSS -> Telegram
 
 on:
   schedule:
-    - cron: "3,13,23,33,43,53 * * * *"   # каждые 10 минут, со смещением от круглых минут
+    - cron: "3,13,23,33,43,53 * * * *"   # проверка каждые 10 минут (UTC)
   workflow_dispatch:          # кнопка "Run workflow" для ручного запуска
     inputs:
       force_publish:
@@ -38,7 +38,9 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          POST_MINUTES: "240"
+          POST_MINUTES: "240"      # используется только если POST_HOURS пуст
+          POST_HOURS: "10,18"      # часы публикаций по МЕСТНОМУ времени; напр. "10,14:30,20"
+          POST_TZ_OFFSET: "5"      # часовой пояс: UTC+5 (Екатеринбург)
           POST_FOOTER: ""
           FETCH_FULL_TEXT: "1"
           FORCE_PUBLISH: ${{ inputs.force_publish == true && '1' || '0' }}
